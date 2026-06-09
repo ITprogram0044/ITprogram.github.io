@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园出入登记&饭卡打卡系统</title>
+    <style>
+        body{background:#f0f6ff;font-family:"微软雅黑";margin:0;padding:20px;}
+        .container{max-width:500px;margin:0 auto;background:#fff;padding:25px;border-radius:12px<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园出入登记&饭卡打卡系统</title>
+    <style>
+        body{background:#f0f6ff;font-family:"微软雅黑";margin:0;padding:20px;}
+        .container{max-width:500px;margin:0 auto;background:#fff;padding:25px;border-radius:12px;box-shadow:0 0 10px #ddd;}
+        h2{text-align:center;color:#2b7de9;}
+        .info{text-align:center;margin-bottom:15px;color:#666;}
+        input{width:90%;padding:10px;margin:8px 5%;font-size:16px;border:1px #ccc solid;border-radius:6px;}
+        .btn-group{text-align:center;margin:10px 0;}
+        button{padding:10px 16px;margin:6px;border:none;border-radius:6px;background:#2b7de9;color:white;font-size:15px;cursor:pointer;}
+        button:nth-child(2){background:#28a745;}
+        button:nth-child(3){background:#ff9800;}
+        #log{margin-top:20px;padding:15px;background:#f5f7fa;height:220px;overflow:auto;border-radius:8px;}
+        .tip{color:red;text-align:center;height:20px;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>校园出入登记 & 饭卡打卡系统</h2>
+        <div class="info">系统容量：学生500人 | 教师50人</div>
+
+        <input type="text" id="stuId" placeholder="请输入学号/教师工号">
+        <div class="tip" id="tip"></div>
+
+        <div class="btn-group">
+            <button onclick="checkIn()">入校登记</button>
+            <button onclick="checkOut()">离校登记</button>
+            <button onclick="cardConsume()">饭卡划卡</button>
+        </div>
+
+        <div id="log"></div>
+    </div>
+
+<script>
+// ========== 1. 内置资料库：500名学生 ==========
+let studentDB = [];
+for(let i = 1; i <= 500; i++){
+    let id = 2026000 + i;
+    let name = "学生"+i;
+    studentDB.push({id:id, name:name});
+}
+
+// ========== 2. 内置资料库：50名教师 ==========
+let teacherDB = [];
+for(let i = 1; i <= 50; i++){
+    let tid = 10000 + i;
+    let tname = "教师"+i;
+    teacherDB.push({id:tid, name:tname});
+}
+
+// 获取当前时间
+function getNowTime(){
+    return new Date().toLocaleString();
+}
+
+// 校验学号/工号，自动匹配姓名
+function getUserInfo(){
+    let inputId = document.getElementById("stuId").value.trim();
+    document.getElementById("tip").innerText = "";
+    if(!inputId){
+        document.getElementById("tip").innerText = "请输入学号或工号";
+        return null;
+    }
+    let num = parseInt(inputId);
+    // 匹配学生
+    let stu = studentDB.find(item => item.id === num);
+    if(stu){
+        return {name:stu.name, type:"学生"};
+    }
+    // 匹配教师
+    let tea = teacherDB.find(item => item.id === num);
+    if(tea){
+        return {name:tea.name, type:"教师"};
+    }
+    document.getElementById("tip").innerText = "学号/工号不存在，请重新输入";
+    return null;
+}
+
+// 入校登记
+function checkIn(){
+    let user = getUserInfo();
+    if(!user) return;
+    let log = document.getElementById("log");
+    log.innerHTML += `【${getNowTime()}】${user.type}：${user.name} 入校登记成功 ✅<br>`;
+    log.scrollTop = log.scrollHeight;
+}
+
+// 离校登记
+function checkOut(){
+    let user = getUserInfo();
+    if(!user) return;
+    let log = document.getElementById("log");
+    log.innerHTML += `【${getNowTime()}】${user.type}：${user.name} 离校登记完成 ✅<br>`;
+    log.scrollTop = log.scrollHeight;
+}
+
+// 饭卡划卡提示
+function cardConsume(){
+    let user = getUserInfo();
+    if(!user) return;
+    let log = document.getElementById("log");
+    let balance = (Math.random()*100 + 50).toFixed(2);
+    log.innerHTML += `【${getNowTime()}】${user.name} 饭卡刷卡成功，当前余额：${balance} 元 🍚<br>`;
+    log.scrollTop = log.scrollHeight;
+}
+</script>
+</body>
+</html>
